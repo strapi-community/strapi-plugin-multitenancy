@@ -1,15 +1,12 @@
 "use strict";
 
-const { sanitize } = require("@strapi/utils");
-const { contentAPI } = sanitize;
-
 module.exports = ({ strapi }) => ({
   async find(ctx) {
-    const contentType = strapi.contentType("plugin::cluster-master.server");
+    const contentType = strapi.contentType("plugin::multitenancy.tenant");
 
     const entities = await strapi.entityService.findMany(contentType.uid);
 
-    return await contentAPI.output(entities, contentType, ctx.state.auth);
+    return await strapi.contentAPI.sanitize.output(entities, contentType, ctx.state.auth);
   },
 
   async change(ctx) {
@@ -34,7 +31,7 @@ module.exports = ({ strapi }) => ({
         admin_users: { id: ctx.state.user.id },
       },
     });
-    const output = await contentAPI.output(
+    const output = await strapi.contentAPI.sanitize.output(
       entities,
       contentType,
       ctx.state.auth

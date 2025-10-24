@@ -1,5 +1,4 @@
-import { prefixPluginTranslations } from "@strapi/helper-plugin";
-import TenantSelector from "./components/TenantSelector";
+import PluginIcon from "./components/PluginIcon";
 import permissions from "./permissions";
 import pluginPkg from "../../package.json";
 import pluginId from "./pluginId";
@@ -20,7 +19,7 @@ export default {
 
     app.addMenuLink({
       to: `/plugins/${pluginId}/empty`,
-      icon: TenantSelector,
+      icon: PluginIcon,
       intlLabel: {
         id: `${pluginId}.plugin.empty`,
         defaultMessage: " ",
@@ -45,7 +44,7 @@ export default {
         )
           .then(({ default: data }) => {
             return {
-              data: prefixPluginTranslations(data, pluginId),
+              data,
               locale,
             };
           })

@@ -99,7 +99,7 @@ module.exports = async ({ strapi }) => {
   }
 
   async function removeDataForWrongTenant(uid, tenant_id, data) {
-    const contentTypes = strapi.container.get("content-types").getAll();
+    const contentTypes = strapi.get("content-types").getAll();
     const components = strapi.components;
     const contentType = contentTypes[uid];
     const fullCTX = strapi.requestContext.get();

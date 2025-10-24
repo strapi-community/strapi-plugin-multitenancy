@@ -1,5 +1,5 @@
 {
-  "name": "@strapi-plugin-multitenancy/monorepo",
+  "name": "@strapi-plugin-protected-populate/monorepo",
   "private": true,
   "version": "1.0.0",
   "description": "Speed-up HTTP requests with LRU cache",
@@ -9,12 +9,16 @@
   ],
   "scripts": {
     "dev": "yarn workspace playground develop",
+    "start": "yarn workspace playground start",
     "develop": "yarn workspace playground develop",
     "build": "yarn workspace playground build",
     "console": "yarn workspace playground strapi console",
-    "strapi": "yarn workspace playground strapi"
+    "strapi": "yarn workspace playground strapi",
+    "plugin-build": "yarn workspace strapi-plugin-multitenancy strapi-plugin build",
+    "verify": "yarn workspace strapi-plugin-multitenancy strapi-plugin verify",
+    "watch": "yarn workspace strapi-plugin-multitenancy strapi-plugin watch",
+    "watch:link": "yarn workspace strapi-plugin-multitenancy strapi-plugin watch:link"
   },
   "author": "Strapi Community Org",
-  "license": "MIT",
-  "dependencies": {}
+  "license": "MIT"
 }
