@@ -11,10 +11,14 @@
   },
   "devDependencies": {},
   "dependencies": {
-    "@strapi/strapi": "latest",
-    "@strapi/plugin-users-permissions": "latest",
-    "better-sqlite3": "8.6.0",
-    "strapi-plugin-multitenancy": "^1.0.0"
+    "@strapi/strapi": "^5.0.0",
+    "@strapi/plugin-users-permissions": "^5.0.0",
+    "better-sqlite3": "11.3.0",
+    "strapi-plugin-multitenancy": "^1.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-router-dom": "^6.0.0",
+    "styled-components": "^6.0.0"
   },
   "author": {
     "name": "A Strapi developer"
@@ -23,7 +27,7 @@
     "uuid": "d37f3855-e5c0-4101-adf0-149e56a21123"
   },
   "engines": {
-    "node": ">=16.0.0 <=20.x.x",
+    "node": ">=16.0.0 <=24.x.x",
     "npm": ">=6.0.0"
   },
   "license": "MIT"

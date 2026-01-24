@@ -7,12 +7,21 @@
     "./strapi-plugin-multitenancy",
     "./playground"
   ],
+  "devDependencies": {
+    "@strapi/sdk-plugin": "^5.4.0"
+  },
+  "peerDependencies": {
+    "@strapi/sdk-plugin": "^5.4.0"
+  },
   "scripts": {
     "dev": "yarn workspace playground develop",
     "develop": "yarn workspace playground develop",
     "build": "yarn workspace playground build",
     "console": "yarn workspace playground strapi console",
-    "strapi": "yarn workspace playground strapi"
+    "strapi": "yarn workspace playground strapi",
+    "plugin:build": "yarn workspace strapi-plugin-multitenancy build",
+    "plugin:watch": "yarn workspace strapi-plugin-multitenancy watch",
+    "plugin:verify": "yarn workspace strapi-plugin-multitenancy verify"
   },
   "author": "Strapi Community Org",
   "license": "MIT",
