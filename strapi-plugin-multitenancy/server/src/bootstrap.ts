@@ -156,21 +156,26 @@ export default async ({ strapi }: { strapi: Core.Strapi }) => {
 
   async function getTenant() {
     const fullCTX = strapi.requestContext.get();
+      if (
+      fullCTX?.state?.tenantId !== undefined
+      ){
+        return fullCTX?.state?.tenantId
+      }
     if (
-      (fullCTX as any)?.state?.auth?.strategy === "api-token" &&
-      (fullCTX as any)?.state?.auth?.credentials?.tenant_id === undefined
+      fullCTX?.state?.auth?.strategy === "api-token" &&
+      fullCTX?.state?.auth?.credentials?.tenant_id === undefined
     ) {
       const token: any = await strapi.db.query("admin::api-token").findOne({
         select: ["tenant_id"],
-        where: { id: (fullCTX as any).state.auth.credentials.id },
+        where: { id: fullCTX.state.auth.credentials.id },
       });
-      (fullCTX as any).state.auth.credentials.tenant_id = token.tenant_id;
+      fullCTX.state.auth.credentials.tenant_id = token.tenant_id;
       return token.tenant_id;
     }
-    if ((fullCTX as any)?.state?.auth?.credentials?.tenant_id == undefined) {
+    if (fullCTX?.state?.auth?.credentials?.tenant_id == undefined) {
       return null;
     }
-    return (fullCTX as any)?.state?.auth?.credentials?.tenant_id;
+    return fullCTX?.state?.auth?.credentials?.tenant_id;
   }
 
   async function wrapParams(params: any = {}, ctx: any) {
@@ -347,6 +352,7 @@ export default async ({ strapi }: { strapi: Core.Strapi }) => {
 
     const originalCount = result.count;
     result.count = async function (params: any) {
+      console.log("count",uid)
       const wrappedParams = await wrapParams(params, { uid, action: "count" });
 
       return originalCount.call(this, wrappedParams);

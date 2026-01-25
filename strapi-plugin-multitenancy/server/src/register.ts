@@ -148,6 +148,13 @@ const register = ({ strapi }: { strapi: Core.Strapi }) => {
       return tokens.map((token: any) => flattenTokenPermissions(token));
     };
   }
+
+  // Apply init-tenant-roles middleware to tenant creation
+
+  const contentManagerCreateRoute = (strapi as any).plugins["content-manager"].routes.admin.routes.find((route: any) => route.method === "POST" && route.path === "/collection-types/:model");
+  if(contentManagerCreateRoute) {
+    injectMiddleware(contentManagerCreateRoute, "plugin::multitenancy.initTenantRoles");
+  }
 };
 
 export default register;
