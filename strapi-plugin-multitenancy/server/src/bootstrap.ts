@@ -114,6 +114,7 @@ export default async ({ strapi }: { strapi: Core.Strapi }) => {
       data === undefined ||
       uid === "strapi::core-store" ||
       (fullCTX as any)?.state?.route?.config?.bypassTenant === true ||
+      (fullCTX as any)?.state?.bypassTenant === true ||
       ((fullCTX as any)?.state?.route?.method === "POST" &&
         (fullCTX as any)?.state?.route?.path === "/login") ||
       (fullCTX as any)?.state?.user === undefined
@@ -184,6 +185,7 @@ export default async ({ strapi }: { strapi: Core.Strapi }) => {
       ctx.uid === "strapi::core-store" ||
       //ctx.uid === "admin::permission" ||
       (fullCTX as any)?.state?.route?.config?.bypassTenant === true ||
+      (fullCTX as any)?.state?.bypassTenant === true ||
       ((fullCTX as any)?.state?.route?.method === "POST" &&
         (fullCTX as any)?.state?.route?.path === "/login") ||
       (fullCTX as any)?.state?.user === undefined
@@ -256,6 +258,7 @@ export default async ({ strapi }: { strapi: Core.Strapi }) => {
       if (
         uid === "strapi::core-store" ||
         (fullCTX as any)?.state?.route?.config?.bypassTenant === true ||
+        (fullCTX as any)?.state?.bypassTenant === true ||
         ((fullCTX as any)?.state?.route?.method === "POST" &&
           (fullCTX as any)?.state?.route?.path === "/login") ||
         (fullCTX as any)?.state?.user === undefined
@@ -352,7 +355,6 @@ export default async ({ strapi }: { strapi: Core.Strapi }) => {
 
     const originalCount = result.count;
     result.count = async function (params: any) {
-      console.log("count",uid)
       const wrappedParams = await wrapParams(params, { uid, action: "count" });
 
       return originalCount.call(this, wrappedParams);

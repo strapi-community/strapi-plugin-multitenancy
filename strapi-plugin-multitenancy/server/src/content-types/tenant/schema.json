@@ -20,6 +20,11 @@
       "type": "relation",
       "relation": "oneToMany",
       "target": "admin::user"
+    },
+    "super_admin_user": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "admin::user"
     }
   }
 }
